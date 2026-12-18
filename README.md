@@ -1,4 +1,4 @@
-# Field Notes
+# Shop Visits
 
 A Flutter app for logging shop visits when a field agent has no signal.
 
@@ -25,9 +25,23 @@ The visit is saved as JSON in SharedPreferences before a sync attempt. The fake 
 
 The Today screen filters visits using the phone's local date. Earlier visits remain stored. The fake endpoint is entirely local and does not send data to a server.
 
+## Project structure
+
+The app follows Model View ViewModel (MVVM).
+
+- `lib/models/visit.dart` contains visit data and JSON conversion.
+- `lib/views/` contains screens and the visit card.
+- `lib/view_models/visit_view_model.dart` manages state, saving and retries.
+- `lib/services/visit_service.dart` provides local storage and the fake sync endpoint.
+- `lib/main.dart` creates the view model and starts the app.
+
 ## Checks
 
-Run `flutter test` for the serialization and retry tests. Run `flutter analyze` for static analysis.
+Run `flutter test` for all tests, or `flutter test test/visit_test.dart` for the visit tests.
+
+The sync tests cover a failed request, a network exception, a successful retry, and skipping visits that are already synced. They also check retry after restart and JSON serialization.
+
+Run `flutter analyze` for static analysis.
 
 ## Next step
 
@@ -35,4 +49,4 @@ For a production app I would move the visit history to SQLite and use an authent
 
 ## Coding agent
 
-Codex helped turn the brief into the screens, storage and retry flow and drafted the tests. Review the implementation and update this section to describe any changes you personally made before submitting.
+Codex helped me to implement the Flutter app, local storage, sync logic, and tests. I ran the app in Chrome, identified issues, and guided improvements to the UI, MVVM structure, and sync status label etc.

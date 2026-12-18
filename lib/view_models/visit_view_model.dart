@@ -1,15 +1,17 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import 'visit.dart';
-import 'visit_service.dart';
+import '../models/visit.dart';
+import '../services/visit_service.dart';
 
-class VisitController extends ChangeNotifier {
-  VisitController({required this.store, required this.endpoint});
+class VisitViewModel extends ChangeNotifier {
+  VisitViewModel({required this.store, required this.endpoint});
 
   final VisitStore store;
   final SyncEndpoint endpoint;
   List<Visit> _visits = [];
   List<Visit> get visits => List.unmodifiable(_visits);
+  int get pendingCount => _visits.where((visit) => !visit.synced).length;
+
   bool ready = false;
   String? error;
   Timer? _timer;

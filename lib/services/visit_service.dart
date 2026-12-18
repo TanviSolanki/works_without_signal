@@ -1,5 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'visit.dart';
+import '../models/visit.dart';
 
 abstract class VisitStore {
   Future<List<Visit>> load();
